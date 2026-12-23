@@ -1,0 +1,40 @@
+{
+  "name": "@rana-devanand/keystash",
+  "version": "0.1.1",
+  "description": "Keystash CLI: push your .env files and secrets to a secure team vault with a project API key. Only new or changed values are sent.",
+  "homepage": "https://keystash.foocusedai.com/",
+  "bin": {
+    "keystash": "bin/keystash.js"
+  },
+  "main": "lib/index.js",
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "postinstall": "node lib/postinstall.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "keystash",
+    "env",
+    "dotenv",
+    ".env",
+    "environment-variables",
+    "secrets",
+    "secrets-manager",
+    "secret-management",
+    "vault",
+    "cli",
+    "devops",
+    "ci",
+    "env-sync",
+    "api-key"
+  ],
+  "license": "ISC",
+  "type": "commonjs"
+}
