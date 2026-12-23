@@ -14,7 +14,13 @@ Usage
   keystash projects
   keystash push [file] --project NAME [--env ENV] [--dry-run]
   keystash push --project NAME --env production --set KEY=VALUE [--set KEY2=VALUE2]
-  keystash pull [file] --project NAME [--env ENV] [--signature CODE] [--force]
+  keystash pull [ENV ...] [--project NAME] [--dry-run] [--force]   write values to your .env files (needs login)
+      keystash pull local       development values -> .env
+      keystash pull staging     staging values     -> .env.staging
+      keystash pull prod        production values  -> .env.production
+      keystash pull --all       every environment, each to its own file
+      keystash pull FILE --env ENV      write one environment to a file of your choice
+      --signature CODE [--remember]     project access signature, for members who are not admins
 
 Defaults can live in keystash.json: { "project": "My-API", "environment": "development" }
 Environment variables: KEYSTASH_API, KEYSTASH_PROJECT, KEYSTASH_ENV, KEYSTASH_SIGNATURE,
@@ -40,6 +46,7 @@ function parse(argv) {
     if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--force') opts.force = true;
     else if (arg === '--all') opts.all = true;
+    else if (arg === '--remember') opts.remember = true;
     else if (arg === '--set') {
       if (argv[i + 1] === undefined) throw new lib.KeystashError('--set needs KEY=VALUE');
       i += 1;
